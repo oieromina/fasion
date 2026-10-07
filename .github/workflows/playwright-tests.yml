@@ -1,39 +1,24 @@
-name: FashionHub Playwright Tests
+name: UI tests
 
 on:
   push:
-    branches: [ master ]
   pull_request:
   workflow_dispatch:
 
 jobs:
   test:
     runs-on: ubuntu-latest
-
-    strategy:
-      matrix:
-        browser: [chromium]
-        env: [prod]
-
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install dependencies
         run: |
-          python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      # Install ONLY chromium
-      - name: Install Playwright browser (chromium only)
-        run: playwright install --with-deps ${{ matrix.browser }}
+          playwright install --with-deps chromium
 
       - name: Run tests
-        env:
-          ENV: ${{ matrix.env }}
-        run: pytest --browser=${{ matrix.browser }} -v --html=report.html --self-contained-html
-
-      # Show on wiki to be added
+        run: python -m pytest -v
