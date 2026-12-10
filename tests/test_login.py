@@ -1,6 +1,7 @@
 import pytest
 from playwright.sync_api import Page
 from pages.login_page import LoginPage
+import allure
 from pages.button1_page import ButtonPage
 
 

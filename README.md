@@ -10,7 +10,7 @@
 - Playwright
 
 ## App under test:
-Production	https://automationexercise.com/
+Production	https://www.qa-practice.com/
 
 ## Notes and assumptions
 
